@@ -1,0 +1,49 @@
+﻿:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  padding-inline: clamp(1rem, 5vw, 4rem);
+  border-bottom: 1px solid #dce5eb;
+  background: #ffffffed;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #153040;
+  font-size: 1.2rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  color: white;
+  font-size: 1rem;
+  background: #185365;
+  border-radius: 10px;
+}
+
+.app-header button {
+  max-width: 60vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-notice {
+  max-width: 470px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
