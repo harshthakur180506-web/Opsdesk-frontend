@@ -1,12 +1,18 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { signal } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { AuthStore } from './auth/auth-store';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [
+        provideRouter([]),
+        { provide: AuthStore, useValue: { user: signal(null), restoring: signal(false) } },
+      ],
+    }).compileComponents();
   });
 
   it('should create the app', () => {
@@ -15,10 +21,11 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('renders the OpsDesk home link and the route outlet', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, frontend');
+    expect(compiled.querySelector('header a')?.textContent).toContain('OpsDesk');
+    expect(compiled.querySelector('main router-outlet')).not.toBeNull();
   });
 });

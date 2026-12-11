@@ -1,1 +1,49 @@
-<p>dashboard works!</p>
+﻿<section class="dashboard-panel" aria-labelledby="dashboard-title">
+  @if (auth.user(); as user) {
+    <h1 id="dashboard-title">Hello, {{ user.fullName }}</h1>
+    <dl class="identity">
+      <div>
+        <dt>Role</dt>
+        <dd>{{ user.roleCode }}</dd>
+      </div>
+      <div>
+        <dt>Organisation</dt>
+        <dd>{{ organisationLabel(user.organizationId) }}</dd>
+      </div>
+    </dl>
+
+    <h2>What you can do</h2>
+    @if (auth.profileUnavailable()) {
+      <p class="error-message" role="alert">Your permissions could not be loaded.</p>
+      <button mat-button type="button" (click)="retry()" [disabled]="retrying()">
+        {{ retrying() ? 'Retrying…' : 'Retry' }}
+      </button>
+    } @else if (actions().length) {
+      <ul class="actions">
+        @for (action of actions(); track action) {
+          <li>{{ action }}</li>
+        }
+      </ul>
+    } @else {
+      <p>No actions are currently assigned to your account.</p>
+    }
+
+    @if (development) {
+      <details>
+        <summary>Permissions (development)</summary>
+        <ul class="permissions">
+          @for (permission of user.permissions; track permission) {
+            <li>
+              <code>{{ permission }}</code>
+            </li>
+          } @empty {
+            <li>No permissions</li>
+          }
+        </ul>
+      </details>
+    }
+  } @else {
+    <h1 id="dashboard-title">Dashboard</h1>
+    <p role="status">Your account details are unavailable.</p>
+  }
+</section>

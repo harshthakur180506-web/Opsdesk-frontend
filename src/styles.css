@@ -1,1 +1,131 @@
-/* You can add global styles to this file, and also import other style files */
+﻿@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+:root {
+  color-scheme: light;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #142f3e;
+  background: #f1f6f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+  background: radial-gradient(ellipse at 25% 0%, #e4f2f4 0, #f1f6f8 45%, #f1f6f8 100%);
+}
+
+h1,
+h2,
+p {
+  margin-block-start: 0;
+}
+h1 {
+  margin-block-end: 1rem;
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+p {
+  line-height: 1.55;
+}
+a {
+  color: #075d76;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #075d76;
+  outline-offset: 3px;
+}
+
+.auth-panel,
+.dashboard-panel {
+  width: min(calc(100% - 2rem), 29rem);
+  margin: clamp(1.5rem, 5vw, 3.5rem) auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #fff;
+  border: 1px solid #dce5eb;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #1b34450d;
+  overflow-wrap: anywhere;
+}
+
+.auth-panel-wide,
+.dashboard-panel {
+  width: min(calc(100% - 2rem), 45rem);
+}
+.auth-form {
+  display: grid;
+  gap: 0.45rem;
+}
+.auth-form > button[type='submit'] {
+  min-height: 42px;
+}
+.tab-form {
+  padding: 1rem 0.125rem 0.25rem;
+}
+.auth-form mat-form-field,
+.auth-form app-password-field {
+  display: block;
+  width: 100%;
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+
+details {
+  margin-block: 0.1rem 0.65rem;
+}
+summary {
+  cursor: pointer;
+  color: #075d76;
+  font-weight: 600;
+}
+details mat-form-field {
+  margin-top: 0.75rem;
+}
+
+.page-links {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  margin-top: 1.2rem;
+  font-size: 0.92rem;
+}
+
+.error-message,
+.notice,
+.success-message {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid;
+  border-radius: 8px;
+  margin-bottom: 0.65rem;
+}
+.error-message {
+  color: #852227;
+  background: #fff1f1;
+  border-color: #f8c6c9;
+}
+.notice {
+  color: #28565d;
+  background: #edf7f7;
+  border-color: #c8e3e5;
+}
+.success-message {
+  color: #1a563e;
+  background: #ebf8f0;
+  border-color: #bde0ca;
+}
+
+@media (max-width: 550px) {
+  .field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
