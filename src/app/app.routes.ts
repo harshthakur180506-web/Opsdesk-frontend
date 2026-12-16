@@ -1,7 +1,40 @@
 import { Routes } from '@angular/router';
 import { requirePermission, requireSession } from './auth/auth-route';
+import { approvals, management, holidays } from './leave/access';
 
 export const routes: Routes = [
+  {
+    path: 'leave',
+    pathMatch: 'full',
+    title: 'My leave · OpsDesk',
+    canActivate: [requireSession],
+    loadComponent: () => import('./leave/requests').then((m) => m.Requests),
+  },
+  {
+    path: 'leave/approvals',
+    title: 'Leave approvals · OpsDesk',
+    data: { team: true },
+    canActivate: [requirePermission(...approvals)],
+    loadComponent: () => import('./leave/requests').then((m) => m.Requests),
+  },
+  {
+    path: 'leave/calendar',
+    title: 'Leave calendar · OpsDesk',
+    canActivate: [requireSession],
+    loadComponent: () => import('./leave/calendar').then((m) => m.Calendar),
+  },
+  {
+    path: 'admin/leave',
+    title: 'Leave administration · OpsDesk',
+    canActivate: [requirePermission(...management)],
+    loadComponent: () => import('./leave/management').then((m) => m.Management),
+  },
+  {
+    path: 'admin/holidays',
+    title: 'Holidays · OpsDesk',
+    canActivate: [requirePermission(...holidays)],
+    loadComponent: () => import('./leave/holidays').then((m) => m.Holidays),
+  },
   {
     path: '',
     pathMatch: 'full',

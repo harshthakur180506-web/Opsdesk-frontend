@@ -6,6 +6,20 @@
 
   @if (auth.user(); as user) {
     <nav class="admin-navigation" aria-label="Workspace">
+      <button mat-button [matMenuTriggerFor]="leaveMenu">Leave</button>
+      <mat-menu #leaveMenu="matMenu">
+        <a mat-menu-item routerLink="/leave">My leave</a>
+        <a mat-menu-item routerLink="/leave/calendar">Calendar</a>
+        @if (leaveAccess.granted(user.permissions, leaveAccess.approvals)) {
+          <a mat-menu-item routerLink="/leave/approvals">Approvals</a>
+        }
+        @if (leaveAccess.granted(user.permissions, leaveAccess.management)) {
+          <a mat-menu-item routerLink="/admin/leave">Leave administration</a>
+        }
+        @if (leaveAccess.granted(user.permissions, leaveAccess.holidays)) {
+          <a mat-menu-item routerLink="/admin/holidays">Holidays and working days</a>
+        }
+      </mat-menu>
       @if (user.permissions.includes('department.read')) {
         <a mat-button routerLink="/departments">Departments</a>
       }

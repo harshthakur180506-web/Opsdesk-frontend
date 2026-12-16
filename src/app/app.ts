@@ -3,6 +3,7 @@ import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { AuthStore } from './auth/auth-store';
+import { approvals, management, holidays, granted } from './leave/access';
 
 @Component({
   imports: [RouterOutlet, RouterLink, MatButtonModule, MatMenuModule],
@@ -11,6 +12,7 @@ import { AuthStore } from './auth/auth-store';
   templateUrl: './app.html',
 })
 export class App {
+  protected readonly leaveAccess = { approvals, management, holidays, granted };
   private readonly router = inject(Router);
   protected readonly auth = inject(AuthStore);
   protected readonly signingOut = signal(false);
