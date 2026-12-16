@@ -1,7 +1,7 @@
-﻿<section class="dashboard-panel" aria-labelledby="dashboard-title">
+<section class="dashboard-panel" aria-labelledby="dashboard-title">
   @if (auth.user(); as user) {
     <h1 id="dashboard-title">Hello, {{ user.fullName }}</h1>
-    <dl class="identity">
+    <dl class="identity" id="profile">
       <div>
         <dt>Role</dt>
         <dd>{{ user.roleCode }}</dd>
@@ -12,22 +12,66 @@
       </div>
     </dl>
 
-    <h2>What you can do</h2>
-    @if (auth.profileUnavailable()) {
-      <p class="error-message" role="alert">Your permissions could not be loaded.</p>
-      <button mat-button type="button" (click)="retry()" [disabled]="retrying()">
-        {{ retrying() ? 'Retrying…' : 'Retry' }}
-      </button>
-    } @else if (actions().length) {
-      <ul class="actions">
-        @for (action of actions(); track action) {
-          <li>{{ action }}</li>
-        }
-      </ul>
-    } @else {
-      <p>No actions are currently assigned to your account.</p>
-    }
-
+    <div class="stats">
+      <app-stat-card
+        label="Leave available"
+        value="View balances"
+        icon="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 6v6l4 2"
+        ><a routerLink="/leave">Check days remaining</a></app-stat-card
+      >
+      <app-stat-card
+        label="Pending requests"
+        value="My requests"
+        icon="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"
+        ><a routerLink="/leave" [queryParams]="{ status: 'PENDING' }"
+          >View pending requests</a
+        ></app-stat-card
+      >
+      @if (canApprove()) {
+        <app-stat-card
+          label="Pending approvals"
+          value="Team queue"
+          icon="M4 5h16v16H4zM8 13l3 3 5-6M9 3h6"
+          ><a routerLink="/leave/approvals">Review approvals</a></app-stat-card
+        >
+      }
+    </div>
+    <div class="quick">
+      <a mat-flat-button routerLink="/leave">Apply for leave</a>
+      <a mat-stroked-button routerLink="/leave">View my requests</a>
+      @if (user.permissions.includes('employee.direct-reports.read')) {
+        <a mat-stroked-button routerLink="/my-team">My team</a>
+      }
+    </div>
+    <div class="stats">
+      <app-section heading="This week">
+        <div class="week">
+          @for (day of week; track day.label) {
+            <span [attr.aria-current]="day.today ? 'date' : null"
+              >{{ day.label }}<b>{{ day.date }}</b></span
+            >
+          }
+        </div>
+        <a routerLink="/leave/calendar">Open leave calendar</a></app-section
+      >
+      <app-section heading="Announcements and notifications"><p>Coming soon</p></app-section>
+    </div>
+    <app-section heading="What you can do">
+      @if (auth.profileUnavailable()) {
+        <p class="error-message" role="alert">Your permissions could not be loaded.</p>
+        <button mat-button type="button" (click)="retry()" [disabled]="retrying()">
+          {{ retrying() ? 'Retrying…' : 'Retry' }}
+        </button>
+      } @else if (actions().length) {
+        <ul class="actions">
+          @for (action of actions(); track action) {
+            <li>{{ action }}</li>
+          }
+        </ul>
+      } @else {
+        <p>No actions are currently assigned to your account.</p>
+      }
+    </app-section>
     @if (development) {
       <details>
         <summary>Permissions (development)</summary>
