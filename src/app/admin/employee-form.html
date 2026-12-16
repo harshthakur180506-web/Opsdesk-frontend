@@ -1,0 +1,133 @@
+<section class="admin-panel">
+  <h1>{{ id() ? 'Edit employee' : 'Create employee' }}</h1>
+  @if (id()) {
+    <a mat-button [routerLink]="['/employees', id()]">Back to employee</a>
+  } @else if (canRead()) {
+    <a mat-button routerLink="/employees">Back to employees</a>
+  }
+  @if (employee.loading()) {
+    <p role="status">Loading employee…</p>
+  }
+  @if (employee.error()) {
+    <p role="alert">
+      {{ employee.error() }}
+      <button mat-button type="button" (click)="loadEmployee()">Retry</button>
+    </p>
+  }
+  @if (departments.loading()) {
+    <p role="status">Loading active departments…</p>
+  }
+  @if (departments.error()) {
+    <p role="alert">
+      {{ departments.error() }}
+      <button mat-button type="button" (click)="loadDepartments()">Retry departments</button>
+    </p>
+  }
+  @if (notice()) {
+    <p role="status">{{ notice() }}</p>
+  }
+  @if (createdId()) {
+    @if (canRead()) {
+      <a mat-flat-button [routerLink]="['/employees', createdId()]">View employee</a>
+    }
+  } @else if (!id() || employee.data()) {
+    <form class="admin-form" #element [formGroup]="form" (ngSubmit)="submit(element)">
+      @if (feedback.message()) {
+        <p role="alert" tabindex="-1">{{ feedback.message() }}</p>
+      }
+      <mat-form-field
+        ><mat-label>First name</mat-label
+        ><input
+          matInput
+          name="firstName"
+          formControlName="firstName"
+          autocomplete="given-name"
+          required
+        />
+        <mat-error>{{ fieldError(form.controls.firstName) }}</mat-error></mat-form-field
+      >
+      <mat-form-field
+        ><mat-label>Last name</mat-label
+        ><input
+          matInput
+          name="lastName"
+          formControlName="lastName"
+          autocomplete="family-name"
+          required
+        />
+        <mat-error>{{ fieldError(form.controls.lastName) }}</mat-error></mat-form-field
+      >
+      @if (!id()) {
+        <mat-form-field
+          ><mat-label>Email</mat-label
+          ><input
+            matInput
+            name="email"
+            formControlName="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+          <mat-error>{{ fieldError(form.controls.email) }}</mat-error></mat-form-field
+        >
+      }
+      @if (canListDepartments()) {
+        <mat-form-field
+          ><mat-label>Department</mat-label
+          ><select matNativeControl name="departmentId" formControlName="departmentId">
+            <option [ngValue]="null">No department</option>
+            @if (employee.data()?.departmentId; as currentId) {
+              @if (!hasDepartment(currentId)) {
+                <option [ngValue]="currentId">Current department</option>
+              }
+            }
+            @for (department of departments.data(); track department.id) {
+              <option [ngValue]="department.id">{{ department.name }}</option>
+            }</select
+          ><mat-error>{{ fieldError(form.controls.departmentId) }}</mat-error></mat-form-field
+        >
+        @if (departments.data()?.length === 0) {
+          <p>No active departments are available.</p>
+        }
+      }
+      <mat-form-field
+        ><mat-label>Job title</mat-label
+        ><input matInput name="jobTitle" formControlName="jobTitle" />
+        <mat-error>{{ fieldError(form.controls.jobTitle) }}</mat-error></mat-form-field
+      >
+      <mat-form-field
+        ><mat-label>Employment type</mat-label
+        ><select matNativeControl name="employmentType" formControlName="employmentType">
+          @for (type of types; track type) {
+            <option [value]="type">{{ type }}</option>
+          }</select
+        ><mat-error>{{ fieldError(form.controls.employmentType) }}</mat-error></mat-form-field
+      >
+      <mat-form-field
+        ><mat-label>Joining date</mat-label
+        ><input matInput name="joiningDate" type="date" formControlName="joiningDate" required />
+        <mat-error>{{ fieldError(form.controls.joiningDate) }}</mat-error></mat-form-field
+      >
+      @if (!id()) {
+        <mat-form-field
+          ><mat-label>Role</mat-label
+          ><select matNativeControl name="roleCode" formControlName="roleCode">
+            @for (role of roles(); track role) {
+              <option [value]="role">{{ role }}</option>
+            }</select
+          ><mat-error>{{ fieldError(form.controls.roleCode) }}</mat-error></mat-form-field
+        >
+        @if (canRead()) {
+          <app-manager-picker [control]="form.controls.reportingManagerId" />
+        }
+      }
+      <button
+        mat-flat-button
+        type="submit"
+        [disabled]="feedback.busy() || (!id() && roles().length === 0)"
+      >
+        {{ feedback.busy() ? 'Saving…' : id() ? 'Save changes' : 'Create employee' }}
+      </button>
+    </form>
+  }
+</section>

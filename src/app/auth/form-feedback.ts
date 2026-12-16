@@ -97,9 +97,11 @@ export class FormFeedback {
   focusError(form: FormGroup, element: HTMLFormElement): void {
     afterNextRender(
       () => {
-        const input = [...element.querySelectorAll<HTMLInputElement>('input[name]')].find(
-          (field) => form.get(field.name)?.invalid,
-        );
+        const input = [
+          ...element.querySelectorAll<HTMLElement>(
+            'input[name], select[name], textarea[name], button[name]',
+          ),
+        ].find((field) => form.get(field.getAttribute('name') ?? '')?.invalid);
         (input ?? element.querySelector<HTMLElement>('[role="alert"]'))?.focus();
       },
       { injector: this.injector },

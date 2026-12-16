@@ -5,6 +5,17 @@
   </a>
 
   @if (auth.user(); as user) {
+    <nav class="admin-navigation" aria-label="Workspace">
+      @if (user.permissions.includes('department.read')) {
+        <a mat-button routerLink="/departments">Departments</a>
+      }
+      @if (user.permissions.includes('employee.read')) {
+        <a mat-button routerLink="/employees">Employees</a>
+      }
+      @if (user.permissions.includes('employee.direct-reports.read')) {
+        <a mat-button routerLink="/my-team">My team</a>
+      }
+    </nav>
     <button
       mat-button
       [matMenuTriggerFor]="accountMenu"

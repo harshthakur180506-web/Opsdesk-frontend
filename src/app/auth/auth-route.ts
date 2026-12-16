@@ -1,9 +1,12 @@
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import type { CanActivateFn } from '@angular/router';
+import type { ActivatedRouteSnapshot, CanActivateFn, RouterStateSnapshot } from '@angular/router';
 import { AuthStore } from './auth-store';
 
-export const requireSession: CanActivateFn = async (_route, state) => {
+export const requireSession = async (
+  _route: ActivatedRouteSnapshot,
+  state: RouterStateSnapshot,
+) => {
   const auth = inject(AuthStore);
   const router = inject(Router);
   try {
@@ -19,6 +22,16 @@ export const requireSession: CanActivateFn = async (_route, state) => {
     });
   }
 };
+
+export function requirePermission(permission: string): CanActivateFn {
+  return async (route, state) => {
+    const auth = inject(AuthStore);
+    const router = inject(Router);
+    const session = await requireSession(route, state);
+    if (session !== true) return session;
+    return auth.user()?.permissions.includes(permission) || router.createUrlTree(['/']);
+  };
+}
 
 export function safeReturnUrl(value: string | null): string {
   if (!value?.startsWith('/') || value.startsWith('//') || value.includes('\\')) return '/';

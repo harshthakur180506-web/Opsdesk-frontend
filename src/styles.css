@@ -1,5 +1,7 @@
 ﻿@import '@angular/material/prebuilt-themes/azure-blue.css';
 
+@import './app/admin/admin.css';
+
 :root {
   color-scheme: light;
   font-family: 'Segoe UI', system-ui, sans-serif;
