@@ -1,5 +1,31 @@
 # Frontend
 
+## Local authentication
+
+Start the OpsDesk backend on port 3000, then run `npm.cmd run start` here.
+The Angular dev server proxies `/api` to that backend so browser-managed
+refresh cookies work on the same origin. In a deployment, serve the SPA and
+proxy `/api` on the same origin.
+
+The auth client types come from the backend OpenAPI JSON. Run
+`npm.cmd run api:generate` with the backend running to regenerate them.
+An alternate document URL can be passed after `--`.
+
+### Browser smoke test
+
+1. Open `http://localhost:4200/register` and register a test organisation and owner.
+2. Follow **Go to sign in**. Sign in with the owner's email and password.
+3. Reload the dashboard. The browser's refresh cookie should restore the session.
+4. From the account menu, open **Change password** and submit the current and new
+   password. Confirm the success message.
+5. Use **Log out** and sign in again with the new password.
+6. Log out, open **Forgot password?**, and request a reset. Verify the generic
+   confirmation. With SMTP configured, open the link from a controlled test inbox,
+   confirm the address bar loses its fragment, and set a new password.
+7. For employee sign-in, open an invitation issued by a test organisation,
+   accept it, then use the **Employee ID** tab with that organisation's code and
+   employee ID. Use **Log out of all devices** and reload to verify sign-out.
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.5.
 
 ## Development server
