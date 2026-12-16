@@ -1,21 +1,20 @@
 <section class="admin-panel">
-  <h1>{{ id() ? 'Edit employee' : 'Create employee' }}</h1>
+  <app-page-header breadcrumb="People"
+    ><h1>{{ id() ? 'Edit employee' : 'Create employee' }}</h1></app-page-header
+  >
   @if (id()) {
     <a mat-button [routerLink]="['/employees', id()]">Back to employee</a>
   } @else if (canRead()) {
     <a mat-button routerLink="/employees">Back to employees</a>
   }
   @if (employee.loading()) {
-    <p role="status">Loading employee…</p>
+    <app-skeleton kind="form">Loading employee…</app-skeleton>
   }
   @if (employee.error()) {
-    <p role="alert">
-      {{ employee.error() }}
-      <button mat-button type="button" (click)="loadEmployee()">Retry</button>
-    </p>
+    <app-error-state (retry)="loadEmployee()">{{ employee.error() }}</app-error-state>
   }
   @if (departments.loading()) {
-    <p role="status">Loading active departments…</p>
+    <app-skeleton kind="form">Loading active departments…</app-skeleton>
   }
   @if (departments.error()) {
     <p role="alert">
@@ -35,7 +34,7 @@
       @if (feedback.message()) {
         <p role="alert" tabindex="-1">{{ feedback.message() }}</p>
       }
-      <mat-form-field
+      <mat-form-field appearance="outline"
         ><mat-label>First name</mat-label
         ><input
           matInput
@@ -46,7 +45,7 @@
         />
         <mat-error>{{ fieldError(form.controls.firstName) }}</mat-error></mat-form-field
       >
-      <mat-form-field
+      <mat-form-field appearance="outline"
         ><mat-label>Last name</mat-label
         ><input
           matInput
@@ -58,7 +57,7 @@
         <mat-error>{{ fieldError(form.controls.lastName) }}</mat-error></mat-form-field
       >
       @if (!id()) {
-        <mat-form-field
+        <mat-form-field appearance="outline"
           ><mat-label>Email</mat-label
           ><input
             matInput
@@ -72,7 +71,7 @@
         >
       }
       @if (canListDepartments()) {
-        <mat-form-field
+        <mat-form-field appearance="outline"
           ><mat-label>Department</mat-label
           ><select matNativeControl name="departmentId" formControlName="departmentId">
             <option [ngValue]="null">No department</option>
@@ -87,15 +86,15 @@
           ><mat-error>{{ fieldError(form.controls.departmentId) }}</mat-error></mat-form-field
         >
         @if (departments.data()?.length === 0) {
-          <p>No active departments are available.</p>
+          <app-empty-state>No active departments are available.</app-empty-state>
         }
       }
-      <mat-form-field
+      <mat-form-field appearance="outline"
         ><mat-label>Job title</mat-label
         ><input matInput name="jobTitle" formControlName="jobTitle" />
         <mat-error>{{ fieldError(form.controls.jobTitle) }}</mat-error></mat-form-field
       >
-      <mat-form-field
+      <mat-form-field appearance="outline"
         ><mat-label>Employment type</mat-label
         ><select matNativeControl name="employmentType" formControlName="employmentType">
           @for (type of types; track type) {
@@ -103,13 +102,13 @@
           }</select
         ><mat-error>{{ fieldError(form.controls.employmentType) }}</mat-error></mat-form-field
       >
-      <mat-form-field
+      <mat-form-field appearance="outline"
         ><mat-label>Joining date</mat-label
         ><input matInput name="joiningDate" type="date" formControlName="joiningDate" required />
         <mat-error>{{ fieldError(form.controls.joiningDate) }}</mat-error></mat-form-field
       >
       @if (!id()) {
-        <mat-form-field
+        <mat-form-field appearance="outline"
           ><mat-label>Role</mat-label
           ><select matNativeControl name="roleCode" formControlName="roleCode">
             @for (role of roles(); track role) {

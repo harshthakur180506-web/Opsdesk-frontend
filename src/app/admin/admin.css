@@ -1,51 +1,30 @@
-.admin-panel {
-  margin: 0 auto;
-  max-width: 80rem;
-  padding: clamp(1rem, 3vw, 2rem);
-  overflow-wrap: anywhere;
-}
-.admin-heading,
 .admin-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
 }
-.admin-heading {
-  justify-content: space-between;
-}
-.admin-filters {
+
+.admin-panel .admin-filters {
+  margin-bottom: 20px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   gap: 0.75rem;
   align-items: center;
 }
-.admin-form {
+.admin-panel .admin-form {
   display: grid;
-  gap: 0.5rem;
+  gap: 1rem;
   max-width: 36rem;
   margin-block: 1rem;
 }
 .admin-form > button {
   justify-self: start;
 }
-.admin-table-wrap {
-  overflow-x: auto;
-}
-.admin-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-.admin-table th,
-.admin-table td {
-  padding: 0.75rem;
-  text-align: start;
-  border-bottom: 1px solid var(--mat-sys-outline-variant);
-}
-.admin-profile {
+.admin-panel .admin-profile {
   display: grid;
   grid-template-columns: minmax(6rem, 10rem) minmax(0, 1fr);
-  gap: 0.5rem;
+  gap: 1rem;
 }
 .admin-profile dt {
   font-weight: 600;
@@ -73,4 +52,30 @@
 .admin-tree li,
 .admin-options li {
   list-style: none;
+}
+
+.admin-tree li {
+  margin-block: 12px;
+}
+app-reporting-node > .admin-actions {
+  padding: 8px 16px;
+  margin: 12px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.admin-panel mat-form-field {
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .admin-panel .admin-profile {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .admin-profile dd {
+    margin-bottom: 12px;
+  }
+  .admin-tree {
+    padding-left: 8px;
+  }
 }

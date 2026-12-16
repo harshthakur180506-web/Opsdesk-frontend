@@ -1,3 +1,11 @@
+import {
+  PageHeader,
+  StatusChip,
+  EmptyState,
+  ErrorState,
+  Skeleton,
+  DataTable,
+} from '../shared/ui/components';
 import { Component, computed, effect, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { convertToParamMap, RouterLink } from '@angular/router';
@@ -19,6 +27,12 @@ import {
 
 @Component({
   imports: [
+    PageHeader,
+    StatusChip,
+    EmptyState,
+    ErrorState,
+    Skeleton,
+    DataTable,
     ReactiveFormsModule,
     RouterLink,
     MatButtonModule,

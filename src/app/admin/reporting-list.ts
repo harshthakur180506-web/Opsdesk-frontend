@@ -1,3 +1,4 @@
+import { StatusChip, EmptyState, ErrorState, Skeleton, DataTable } from '../shared/ui/components';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,21 +9,28 @@ import { RequestState } from './list-state';
 
 @Component({
   selector: 'app-reporting-list',
-  imports: [RouterLink, MatButtonModule, MatPaginatorModule],
+  imports: [
+    StatusChip,
+    EmptyState,
+    ErrorState,
+    Skeleton,
+    DataTable,
+    RouterLink,
+    MatButtonModule,
+    MatPaginatorModule,
+  ],
   template: `
     <section>
       <h2>{{ title() }}</h2>
       @if (state.loading()) {
-        <p role="status">Loading {{ title().toLowerCase() }}…</p>
+        <app-skeleton kind="table">Loading {{ title().toLowerCase() }}…</app-skeleton>
       }
       @if (state.error()) {
-        <p role="alert">
-          {{ state.error() }} <button mat-button type="button" (click)="reload()">Retry</button>
-        </p>
+        <app-error-state (retry)="reload()">{{ state.error() }}</app-error-state>
       }
       @if (state.data(); as result) {
         @if (result.data.length) {
-          <div class="admin-table-wrap" tabindex="0" role="region" [attr.aria-label]="title()">
+          <app-data-table tabindex="0" role="region" [attr.aria-label]="title()">
             <table class="admin-table">
               <thead>
                 <tr>
@@ -36,8 +44,8 @@ import { RequestState } from './list-state';
               <tbody>
                 @for (person of result.data; track person.id) {
                   <tr>
-                    <td>{{ person.employeeCode }}</td>
-                    <td>
+                    <td data-label="Code">{{ person.employeeCode }}</td>
+                    <td data-label="Name">
                       @if (kind() === 'mine') {
                         {{ person.firstName }} {{ person.lastName }}
                       } @else {
@@ -46,16 +54,19 @@ import { RequestState } from './list-state';
                         >
                       }
                     </td>
-                    <td>{{ person.jobTitle || '—' }}</td>
-                    <td>{{ person.departmentId || '—' }}</td>
-                    <td>{{ person.employmentStatus }}</td>
+                    <td data-label="Job title">{{ person.jobTitle || '—' }}</td>
+                    <td data-label="Department ID">{{ person.departmentId || '—' }}</td>
+                    <td data-label="Employment status">
+                      <app-status-chip [status]="person.employmentStatus" />
+                    </td>
                   </tr>
                 }
-              </tbody>
-            </table>
-          </div>
+              </tbody></table
+          ></app-data-table>
         } @else {
-          <p>{{ kind() === 'chain' ? 'No reporting managers.' : 'No direct reports.' }}</p>
+          <app-empty-state>{{
+            kind() === 'chain' ? 'No reporting managers.' : 'No direct reports.'
+          }}</app-empty-state>
         }
         <mat-paginator
           [attr.aria-label]="title() + ' pages'"

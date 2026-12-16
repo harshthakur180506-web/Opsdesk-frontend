@@ -1,10 +1,10 @@
 <section class="admin-panel" aria-labelledby="departments-title">
-  <div class="admin-heading">
+  <app-page-header breadcrumb="People">
     <h1 id="departments-title">Departments</h1>
     @if (canManage()) {
       <button mat-flat-button type="button" (click)="edit(null)">Create department</button>
     }
-  </div>
+  </app-page-header>
   <form class="admin-filters" [formGroup]="filters" (ngSubmit)="applyFilters()">
     <mat-form-field appearance="outline"
       ><mat-label>Search departments</mat-label>
@@ -40,13 +40,12 @@
     <p class="error-message" role="alert">{{ actionError() }}</p>
   }
   @if (result.loading()) {
-    <p role="status">Loading departments…</p>
+    <app-skeleton kind="table">Loading departments…</app-skeleton>
   } @else if (result.error()) {
-    <p class="error-message" role="alert">{{ result.error() }}</p>
-    <button mat-button type="button" (click)="reload()">Retry</button>
+    <app-error-state (retry)="reload()">{{ result.error() }}</app-error-state>
   } @else if (result.data(); as page) {
     @if (page.data.length) {
-      <div class="admin-table-wrap" tabindex="0" role="region" aria-label="Department table">
+      <app-data-table tabindex="0" role="region" aria-label="Department table">
         <table class="admin-table">
           <thead>
             <tr>
@@ -61,13 +60,13 @@
           <tbody>
             @for (row of page.data; track row.id) {
               <tr>
-                <th scope="row">{{ row.name }}</th>
-                <td>{{ row.description || '—' }}</td>
-                <td>
-                  <span class="admin-status">{{ row.isActive ? 'Active' : 'Inactive' }}</span>
+                <th scope="row" data-label="Name">{{ row.name }}</th>
+                <td data-label="Description">{{ row.description || '—' }}</td>
+                <td data-label="Status">
+                  <app-status-chip [status]="row.isActive ? 'Active' : 'Inactive'" />
                 </td>
                 @if (canManage()) {
-                  <td class="admin-actions">
+                  <td data-label="Actions" class="admin-actions">
                     <button
                       mat-button
                       type="button"
@@ -90,10 +89,15 @@
               </tr>
             }
           </tbody>
-        </table>
-      </div>
+        </table></app-data-table
+      >
     } @else {
-      <p>No departments match these filters.</p>
+      <app-empty-state
+        >No departments match these filters.
+        @if (canManage()) {
+          <button action mat-button (click)="edit(null)">Create department</button>
+        }
+      </app-empty-state>
     }
     <mat-paginator
       aria-label="Department pages"

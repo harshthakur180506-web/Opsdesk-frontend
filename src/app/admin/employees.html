@@ -1,17 +1,17 @@
 <section class="admin-panel">
-  <header class="admin-heading">
+  <app-page-header breadcrumb="People">
     <h1>Employees</h1>
     @if (permissions().includes('employee.create')) {
       <a mat-flat-button routerLink="/employees/new">Create employee</a>
     }
-  </header>
+  </app-page-header>
   <form class="admin-filters" [formGroup]="filters" (ngSubmit)="apply()">
-    <mat-form-field
+    <mat-form-field appearance="outline"
       ><mat-label>Search employees</mat-label
       ><input matInput formControlName="search" maxlength="100"
     /></mat-form-field>
     @if (permissions().includes('department.read')) {
-      <mat-form-field
+      <mat-form-field appearance="outline"
         ><mat-label>Department</mat-label
         ><select matNativeControl formControlName="departmentId">
           <option value="">All departments</option>
@@ -21,7 +21,7 @@
         </select></mat-form-field
       >
     }
-    <mat-form-field
+    <mat-form-field appearance="outline"
       ><mat-label>Status</mat-label
       ><select matNativeControl formControlName="employmentStatus">
         <option value="">All statuses</option>
@@ -30,7 +30,7 @@
         }
       </select></mat-form-field
     >
-    <mat-form-field
+    <mat-form-field appearance="outline"
       ><mat-label>Role</mat-label
       ><select matNativeControl formControlName="roleCode">
         <option value="">All roles</option>
@@ -39,7 +39,7 @@
         }
       </select></mat-form-field
     >
-    <mat-form-field
+    <mat-form-field appearance="outline"
       ><mat-label>Sort by</mat-label
       ><select matNativeControl formControlName="sortBy">
         <option value="employeeCode">Employee code</option>
@@ -48,7 +48,7 @@
         <option value="createdAt">Date added</option>
       </select></mat-form-field
     >
-    <mat-form-field
+    <mat-form-field appearance="outline"
       ><mat-label>Sort order</mat-label
       ><select matNativeControl formControlName="sortOrder">
         <option value="ASC">Ascending</option>
@@ -58,7 +58,7 @@
     <button mat-button type="submit">Apply filters</button>
   </form>
   @if (departments.loading()) {
-    <p role="status">Loading departments…</p>
+    <app-skeleton kind="table">Loading departments…</app-skeleton>
   }
   @if (departments.error()) {
     <p role="alert">
@@ -67,16 +67,14 @@
     </p>
   }
   @if (state.loading()) {
-    <p role="status">Loading employees…</p>
+    <app-skeleton kind="table">Loading employees…</app-skeleton>
   }
   @if (state.error()) {
-    <p role="alert">
-      {{ state.error() }} <button mat-button type="button" (click)="reload()">Retry</button>
-    </p>
+    <app-error-state (retry)="reload()">{{ state.error() }}</app-error-state>
   }
   @if (state.data(); as result) {
     @if (result.data.length) {
-      <div class="admin-table-wrap" tabindex="0" role="region" aria-label="Employee table">
+      <app-data-table tabindex="0" role="region" aria-label="Employee table">
         <table class="admin-table">
           <thead>
             <tr>
@@ -92,24 +90,26 @@
           <tbody>
             @for (employee of result.data; track employee.id) {
               <tr>
-                <td>{{ employee.employeeCode }}</td>
-                <td>
+                <td data-label="Code">{{ employee.employeeCode }}</td>
+                <td data-label="Name">
                   <a [routerLink]="['/employees', employee.id]"
                     >{{ employee.firstName }} {{ employee.lastName }}</a
                   >
                 </td>
-                <td>{{ employee.email }}</td>
-                <td>{{ departmentName(employee.departmentId) }}</td>
-                <td>{{ employee.roleCode }}</td>
-                <td>{{ employee.employmentStatus }}</td>
-                <td>{{ employee.joiningDate }}</td>
+                <td data-label="Email">{{ employee.email }}</td>
+                <td data-label="Department">{{ departmentName(employee.departmentId) }}</td>
+                <td data-label="Role">{{ employee.roleCode }}</td>
+                <td data-label="Status">
+                  <app-status-chip [status]="employee.employmentStatus" />
+                </td>
+                <td data-label="Joining date">{{ employee.joiningDate }}</td>
               </tr>
             }
           </tbody>
-        </table>
-      </div>
+        </table></app-data-table
+      >
     } @else {
-      <p>No employees match these filters.</p>
+      <app-empty-state>No employees match these filters.</app-empty-state>
     }
     <mat-paginator
       aria-label="Employee pages"

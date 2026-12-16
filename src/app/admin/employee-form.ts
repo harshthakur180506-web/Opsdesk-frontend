@@ -1,3 +1,4 @@
+import { PageHeader, EmptyState, ErrorState, Skeleton } from '../shared/ui/components';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -15,6 +16,10 @@ import { ManagerPicker } from './manager-picker';
 
 @Component({
   imports: [
+    PageHeader,
+    EmptyState,
+    ErrorState,
+    Skeleton,
     ReactiveFormsModule,
     RouterLink,
     MatButtonModule,

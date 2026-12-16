@@ -1,3 +1,4 @@
+import { PageHeader, EmptyState, ErrorState, Skeleton } from '../shared/ui/components';
 import { Component, computed, resource, signal, viewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -9,7 +10,15 @@ import { edit } from './dialogs';
 import type { TypeResponseDto, BalanceResponseDto, CarryConflictDto } from './leave-api.generated';
 
 @Component({
-  imports: [MatButtonModule, Balances, EmployeeFilter],
+  imports: [
+    PageHeader,
+    EmptyState,
+    ErrorState,
+    Skeleton,
+    MatButtonModule,
+    Balances,
+    EmployeeFilter,
+  ],
   templateUrl: './management.html',
 })
 export class Management extends LeavePage {

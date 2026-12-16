@@ -1,3 +1,4 @@
+import { EmptyState } from '../shared/ui/components';
 import { inject, signal, computed, Component, input, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -54,12 +55,17 @@ export class LeavePage {
 }
 @Component({
   selector: 'app-balances',
-  imports: [MatButtonModule],
+  imports: [EmptyState, MatButtonModule],
   template: ` <div class="balances">
     @for (b of rows(); track b.id) {
       <article>
         <h3>{{ name(b.leaveTypeId) }}</h3>
         <strong>{{ available(b) }} available</strong>
+        <progress
+          [attr.aria-label]="name(b.leaveTypeId) + ' remaining'"
+          [value]="available(b)"
+          [max]="b.allocated + b.carriedForward || 1"
+        ></progress>
         <dl>
           @for (item of metrics; track item.key) {
             <dt>{{ item.label }}</dt>
@@ -71,7 +77,7 @@ export class LeavePage {
         }
       </article>
     } @empty {
-      <p>No balances for this year.</p>
+      <app-empty-state>No balances for this year.</app-empty-state>
     }
   </div>`,
 })

@@ -1,3 +1,11 @@
+import {
+  PageHeader,
+  StatusChip,
+  EmptyState,
+  ErrorState,
+  Skeleton,
+  DataTable,
+} from '../shared/ui/components';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -19,6 +27,12 @@ import { departmentQuery, requestError, RequestState, updateList, useListUrl } f
 @Component({
   selector: 'app-departments',
   imports: [
+    PageHeader,
+    StatusChip,
+    EmptyState,
+    ErrorState,
+    Skeleton,
+    DataTable,
     ReactiveFormsModule,
     MatButtonModule,
     MatFormFieldModule,

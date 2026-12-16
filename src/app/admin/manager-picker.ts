@@ -31,7 +31,7 @@ import { RequestState } from './list-state';
         <button mat-button type="button" (click)="choose(null)">Clear manager</button>
       }
       @if (open()) {
-        <mat-form-field
+        <mat-form-field appearance="outline"
           ><mat-label>Search for a manager</mat-label
           ><input
             matInput

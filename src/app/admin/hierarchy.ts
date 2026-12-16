@@ -1,3 +1,4 @@
+import { PageHeader, Skeleton, EmptyState, ErrorState } from '../shared/ui/components';
 import { Component, computed, effect, forwardRef, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -10,7 +11,7 @@ type Person = Pick<EmployeeReportingResponseDto, 'id' | 'firstName' | 'lastName'
 
 @Component({
   selector: 'app-reporting-node',
-  imports: [RouterLink, MatButtonModule, forwardRef(() => ReportingNode)],
+  imports: [Skeleton, EmptyState, RouterLink, MatButtonModule, forwardRef(() => ReportingNode)],
   template: `
     <div class="admin-actions">
       <button mat-button type="button" [attr.aria-expanded]="expanded()" (click)="toggle()">
@@ -20,7 +21,7 @@ type Person = Pick<EmployeeReportingResponseDto, 'id' | 'firstName' | 'lastName'
     </div>
     @if (expanded()) {
       @if (loading()) {
-        <p role="status">Loading direct reports…</p>
+        <app-skeleton kind="card">Loading direct reports…</app-skeleton>
       }
       @if (error()) {
         <p role="alert">
@@ -28,7 +29,7 @@ type Person = Pick<EmployeeReportingResponseDto, 'id' | 'firstName' | 'lastName'
         </p>
       }
       @if (page() && !children().length) {
-        <p>No direct reports.</p>
+        <app-empty-state>No direct reports.</app-empty-state>
       }
       @if (children().length) {
         <ul class="admin-tree">
@@ -81,18 +82,16 @@ export class ReportingNode {
 }
 
 @Component({
-  imports: [ReportingNode, RouterLink, MatButtonModule],
+  imports: [PageHeader, Skeleton, ErrorState, ReportingNode, RouterLink, MatButtonModule],
   template: `
     <section class="admin-panel">
-      <h1>Reporting hierarchy</h1>
+      <app-page-header breadcrumb="People"><h1>Reporting hierarchy</h1></app-page-header>
       <a mat-button [routerLink]="['/employees', id()]">Back to employee</a>
       @if (state.loading()) {
-        <p role="status">Loading employee…</p>
+        <app-skeleton kind="card">Loading employee…</app-skeleton>
       }
       @if (state.error()) {
-        <p role="alert">
-          {{ state.error() }} <button mat-button type="button" (click)="reload()">Retry</button>
-        </p>
+        <app-error-state (retry)="reload()">{{ state.error() }}</app-error-state>
       }
       @if (state.data(); as root) {
         <app-reporting-node [person]="root" />
