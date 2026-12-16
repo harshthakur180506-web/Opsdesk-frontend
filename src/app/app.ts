@@ -1,3 +1,7 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { RouterLinkActive } from '@angular/router';
+import { Logo, Avatar } from './shared/ui/components';
+import { Theme } from './shared/ui/theme';
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,12 +10,31 @@ import { AuthStore } from './auth/auth-store';
 import { approvals, management, holidays, granted } from './leave/access';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, MatButtonModule, MatMenuModule],
+  imports: [
+    Logo,
+    Avatar,
+    RouterLinkActive,
+    NgTemplateOutlet,
+    RouterOutlet,
+    RouterLink,
+    MatButtonModule,
+    MatMenuModule,
+  ],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
+  protected readonly matchPath = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    matrixParams: 'ignored',
+    fragment: 'ignored',
+  } as const;
+  protected organisation(id: unknown) {
+    return typeof id === 'string' && id ? id : 'Platform account';
+  }
+  protected readonly theme = inject(Theme);
   protected readonly leaveAccess = { approvals, management, holidays, granted };
   private readonly router = inject(Router);
   protected readonly auth = inject(AuthStore);
