@@ -62,7 +62,7 @@ async function generate(document, match, filename) {
   for (const [path, operations] of Object.entries(paths)) {
     lines.push(`  ${JSON.stringify(path)}: {`);
     for (const [method, operation] of Object.entries(operations)) {
-      if (!['get', 'post', 'patch'].includes(method))
+      if (!['get', 'post', 'patch', 'put', 'delete'].includes(method))
         throw new Error(`Unsupported method ${method} at ${path}`);
       lines.push(`    ${method}: {`);
       const query = operation.parameters?.filter((parameter) => parameter.in === 'query') ?? [];
@@ -113,6 +113,15 @@ for (const [name, field] of [
   if (schema?.type === 'object' && schema.nullable) schema.type = 'string';
 }
 const mergedPaths = {};
+// Nest emits Object for inferred defaults. Use the documented primitive examples
+// only for these fields, whose DTO validators also require those primitives.
+for (const name of ['PolicyDto', 'PolicyResponseDto']) {
+  for (const field of ['carryForwardCap', 'minNoticeDays', 'requiresApproval']) {
+    const schema = departmentSchemas[name]?.properties[field];
+    if (schema?.type === 'object' && ['number', 'boolean'].includes(typeof schema.example))
+      schema.type = typeof schema.example;
+  }
+}
 for (const document of [employee, admin]) {
   for (const [path, operations] of Object.entries(document.paths)) {
     mergedPaths[path] = { ...mergedPaths[path], ...operations };
@@ -123,6 +132,11 @@ await generate(
     paths: mergedPaths,
     components: { schemas: departmentSchemas },
   },
-  /^\/api\/v1\/(departments|employees|me)(\/|$)/,
+  /^\/api\/v1\/(?!employees\/\{id\}\/leave-balances|me\/leave-)(departments|employees|me)(\/|$)/,
   'admin/admin-api.generated.ts',
+);
+await generate(
+  { paths: mergedPaths, components: { schemas: departmentSchemas } },
+  /^\/api\/v1\/(leave(?:-|\/)|holidays|organization\/settings|me\/leave-|employees\/\{id\}\/leave-balances)/,
+  'leave/leave-api.generated.ts',
 );
