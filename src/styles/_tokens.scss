@@ -1,0 +1,38 @@
+:root {
+  --brand: #4338ca;
+  --accent: #0d9488;
+  --primary: light-dark(var(--brand), #b9b6ff);
+  --on-primary: light-dark(white, #201868);
+  --tint: light-dark(#eeefff, #302e55);
+  --teal: light-dark(#0f766e, #5eead4);
+  --canvas: light-dark(#f6f8fc, #0c1220);
+  --surface: light-dark(white, #151e2e);
+  --ink: light-dark(#172137, #f1f5f9);
+  --muted: light-dark(#52617a, #b2c0d4);
+  --line: light-dark(#dce3ed, #354257);
+  --outline: light-dark(#79869c, #8796ad);
+  --success: light-dark(#14643b, #86efac);
+  --success-bg: light-dark(#dcfce7, #103c2b);
+  --warning: light-dark(#854500, #fcd585);
+  --warning-bg: light-dark(#fff3cd, #462f14);
+  --danger: light-dark(#ad2333, #ffadb4);
+  --danger-bg: light-dark(#ffeaee, #491d2b);
+  --info: light-dark(#194fa6, #aacfff);
+  --info-bg: light-dark(#e5f0ff, #182f55);
+  --neutral: var(--muted);
+  --neutral-bg: light-dark(#edf1f6, #273548);
+  --control: 8px;
+  --card: 12px;
+  --dialog: 16px;
+  --shadow: 0 2px 5px #0f172a08;
+  --font: Inter, system-ui, sans-serif;
+  --display: 600 32px/40px var(--font);
+  --h1: 600 28px/36px var(--font);
+  --h2: 600 22px/30px var(--font);
+  --h3: 600 18px/26px var(--font);
+  --body: 400 14px/22px var(--font);
+  --small: 500 12px/18px var(--font);
+  @for $i from 1 through 12 {
+    --space-#{$i}: #{$i * 4px};
+  }
+}

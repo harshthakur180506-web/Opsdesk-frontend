@@ -1,0 +1,128 @@
+@use '@angular/material' as mat;
+@use './tokens';
+@font-face {
+  font-family: Inter;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+html {
+  color-scheme: light dark;
+  &[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  &[data-theme='light'] {
+    color-scheme: light;
+  }
+  @include mat.theme(
+    (
+      color: mat.$violet-palette,
+      typography: (
+        plain-family: Inter,
+        brand-family: Inter,
+        bold-weight: 600,
+      ),
+      density: 0,
+    )
+  );
+  @include mat.theme-overrides(
+    (
+      primary: var(--primary),
+      on-primary: var(--on-primary),
+      primary-container: var(--tint),
+      on-primary-container: var(--primary),
+      secondary: var(--teal),
+      secondary-container: var(--tint),
+      on-secondary-container: var(--primary),
+      surface: var(--surface),
+      background: var(--canvas),
+      surface-container-lowest: var(--surface),
+      surface-container-low: var(--surface),
+      surface-container: var(--surface),
+      surface-container-high: var(--surface),
+      surface-container-highest: var(--neutral-bg),
+      on-surface: var(--ink),
+      on-surface-variant: var(--muted),
+      outline: var(--outline),
+      outline-variant: var(--line),
+      error: var(--danger),
+      inverse-surface: var(--ink),
+      inverse-on-surface: var(--surface),
+      inverse-primary: var(--on-primary),
+    )
+  );
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--control),
+      filled-container-height: 40px,
+      filled-horizontal-padding: 16px,
+      tonal-container-shape: var(--control),
+      tonal-container-height: 40px,
+      tonal-horizontal-padding: 16px,
+      outlined-container-shape: var(--control),
+      outlined-container-height: 40px,
+      outlined-horizontal-padding: 16px,
+      text-container-shape: var(--control),
+      text-container-height: 40px,
+      text-horizontal-padding: 16px,
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: var(--control),
+      container-text-size: 14px,
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      container-shape: var(--dialog),
+    )
+  );
+  @include mat.menu-overrides(
+    (
+      container-shape: var(--card),
+    )
+  );
+  @include mat.tabs-overrides(
+    (
+      active-indicator-color: var(--primary),
+      active-label-text-color: var(--primary),
+    )
+  );
+  @include mat.paginator-overrides(
+    (
+      container-background-color: var(--surface),
+    )
+  );
+  @include mat.tooltip-overrides(
+    (
+      container-shape: var(--control),
+    )
+  );
+  @include mat.snack-bar-overrides(
+    (
+      container-shape: var(--control),
+    )
+  );
+  @include mat.select-overrides(
+    (
+      panel-background-color: var(--surface),
+    )
+  );
+  @include mat.datepicker-overrides(
+    (
+      calendar-container-shape: var(--dialog),
+    )
+  );
+  @include mat.chips-overrides(
+    (
+      container-shape-radius: var(--control),
+    )
+  );
+  @include mat.table-overrides(
+    (
+      header-headline-color: var(--muted),
+      row-item-label-text-color: var(--ink),
+    )
+  );
+}
