@@ -23,13 +23,16 @@ export const requireSession = async (
   }
 };
 
-export function requirePermission(permission: string): CanActivateFn {
+export function requirePermission(...permissions: string[]): CanActivateFn {
   return async (route, state) => {
     const auth = inject(AuthStore);
     const router = inject(Router);
     const session = await requireSession(route, state);
     if (session !== true) return session;
-    return auth.user()?.permissions.includes(permission) || router.createUrlTree(['/']);
+    return (
+      permissions.some((permission) => auth.user()?.permissions.includes(permission)) ||
+      router.createUrlTree(['/'])
+    );
   };
 }
 

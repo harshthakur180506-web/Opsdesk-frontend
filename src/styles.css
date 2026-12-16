@@ -1,6 +1,7 @@
 ﻿@import '@angular/material/prebuilt-themes/azure-blue.css';
 
 @import './app/admin/admin.css';
+@import './app/leave/leave.css';
 
 :root {
   color-scheme: light;

@@ -1,0 +1,165 @@
+.leave {
+  width: min(1180px, 94vw);
+  margin: clamp(1.25rem, 4vw, 3rem) auto 5rem;
+  overflow-wrap: anywhere;
+}
+.leave .bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-block: 1rem;
+}
+.leave .bar :is(h1, h2, strong) {
+  margin: 0 auto 0 0;
+}
+.leave [aria-pressed='true'],
+.leave [aria-current] {
+  background: #d6edf3;
+}
+.leave :is(article, .panel, table, .month),
+.leave fieldset {
+  background: white;
+  border: 1px solid #d6e4ea;
+  border-radius: 1rem;
+}
+.leave :is(article, .panel) {
+  padding: 1.2rem;
+}
+.leave .balances {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.leave h3 {
+  margin: 0 0 0.6rem;
+}
+.leave article strong {
+  color: #096555;
+  font-size: 1.4rem;
+}
+.leave dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  line-height: 1.8;
+  margin-bottom: 0.25rem;
+}
+.leave dd {
+  font-weight: 600;
+}
+:is(.leave, .leave-form) label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  max-width: 100%;
+  color: #23485b;
+}
+.leave-form label {
+  margin-block: 0.75rem;
+}
+:is(.leave, .leave-form) label:has(input[type='checkbox']) {
+  flex-direction: row;
+  align-items: center;
+}
+:is(.leave, .leave-form) :is(input, select, textarea) {
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid #839fae;
+  border-radius: 0.55rem;
+  background: white;
+  color: #173849;
+  accent-color: #12586b;
+}
+:is(.leave, .leave-form) input[type='checkbox'] {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.leave input[type='number'] {
+  width: 7rem;
+}
+.leave-form textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+:is(.leave, .leave-form) :is([role='alert'], small) {
+  color: #a62323;
+}
+.leave-form small:empty {
+  display: none;
+}
+.leave .scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+.leave table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+}
+.leave :is(th, td) {
+  padding: 0.9rem;
+  border-bottom: 1px solid #e0eaee;
+  white-space: nowrap;
+}
+.leave .chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #e5e8fa;
+  color: #39397f;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.65rem;
+}
+.leave [data-status='PENDING'] {
+  background: #fff0cc;
+  color: #784300;
+}
+.leave [data-status='APPROVED'] {
+  background: #d7f4e7;
+  color: #02594c;
+}
+.leave [data-status='REJECTED'] {
+  background: #ffe3e3;
+  color: #981427;
+}
+.leave [data-status='CANCELLED'] {
+  background: #e3e9ee;
+  color: #344355;
+}
+.leave .month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-width: 770px;
+  overflow: hidden;
+}
+.leave .month > * {
+  padding: 0.5rem;
+  border: 1px solid #e4edf1;
+}
+.leave .month section {
+  min-height: 7rem;
+}
+.leave .month .chip {
+  display: block;
+  margin-top: 0.3rem;
+}
+.leave :focus-visible,
+.leave-form :focus-visible {
+  outline: 3px solid #116482;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .leave .bar > label,
+  .leave .bar > form {
+    width: 100%;
+  }
+  .leave .bar h1 {
+    width: 100%;
+  }
+}

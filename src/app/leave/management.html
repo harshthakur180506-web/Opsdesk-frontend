@@ -1,0 +1,162 @@
+<section class="leave">
+  <h1>Leave administration</h1>
+  <nav class="bar" aria-label="Leave administration">
+    @for (t of tabs(); track t.key) {
+      <button
+        mat-button
+        [attr.aria-current]="tab() === t.key ? 'page' : null"
+        (click)="notice.set(''); change({ tab: t.key }, true)"
+      >
+        {{ t.label }}
+      </button>
+    }
+  </nav>
+  <p role="status">{{ notice() }}</p>
+  @if (types.isLoading()) {
+    <p role="status">Loading types…</p>
+  } @else if (types.error()) {
+    <p role="alert">
+      {{ message(types.error()) }} <button mat-button (click)="types.reload()">Retry</button>
+    </p>
+  } @else {
+    @switch (tab()) {
+      @case ('types') {
+        <button mat-flat-button (click)="type()">New leave type</button>
+        @for (t of types.value(); track t.id) {
+          <div class="panel bar">
+            <strong>{{ t.code }} · {{ t.name }}</strong
+            >{{ t.isPaid ? 'Paid' : 'Unpaid' }} · {{ t.isActive ? 'Active' : 'Inactive' }}
+            <button mat-button (click)="type(t)">Edit</button
+            ><button mat-button (click)="toggle(t)">
+              {{ t.isActive ? 'Deactivate' : 'Reactivate' }}
+            </button>
+          </div>
+        } @empty {
+          <p>No leave types.</p>
+        }
+      }
+      @case ('policy') {
+        <label
+          >Leave type<select #typeChoice (change)="change({ type: typeChoice.value })">
+            <option value="">Select a type</option>
+            @for (t of types.value(); track t.id) {
+              <option [value]="t.id" [selected]="get('type') === t.id">{{ t.name }}</option>
+            } @empty {
+              <option disabled>No types available</option>
+            }
+          </select></label
+        >
+        @if (policy.isLoading()) {
+          <p role="status">Loading policy…</p>
+        } @else if (policy.error()) {
+          <p role="alert">
+            {{ message(policy.error()) }}
+            <button mat-button (click)="policy.reload()">Retry</button>
+          </p>
+        } @else if (get('type')) {
+          @if (policy.value(); as p) {
+            <p class="panel">
+              {{ p.annualAllocation }} days · {{ p.accrualMode }} · Carry up to
+              {{ p.carryForwardCap ?? 0 }} days ·
+              {{ p.allowHalfDay ? 'Half days allowed' : 'Full days only' }} · Maximum consecutive
+              days {{ p.maxConsecutiveDays ?? 'unlimited' }} · {{ p.minNoticeDays ?? 0 }} days
+              notice · {{ p.requiresApproval ? 'Approval required' : 'Automatic approval' }}
+            </p>
+          } @else {
+            <p>No policy yet.</p>
+          }
+          <button mat-flat-button (click)="editPolicy()">
+            {{ policy.value() ? 'Edit' : 'Create' }} policy
+          </button>
+        }
+      }
+      @case ('balances') {
+        @if (!can('leave.balance.read.any')) {
+          <p>Employee balance read access is required.</p>
+        } @else {
+          <div class="bar">
+            <label
+              >Year<input
+                type="number"
+                min="1"
+                max="9999"
+                required
+                #y
+                [value]="year()"
+                (change)="y.reportValidity() && change({ year: y.value })"
+            /></label>
+          </div>
+          <app-employee-filter />
+          @if (balances.isLoading()) {
+            <p role="status">Loading balances…</p>
+          } @else if (balances.error()) {
+            <p role="alert">
+              {{ message(balances.error()) }}
+              <button mat-button (click)="balances.reload()">Retry</button>
+            </p>
+          } @else if (balances.hasValue() && types.hasValue()) {
+            <h2>Balances for {{ year() }}</h2>
+            <app-balances
+              [rows]="balances.value()"
+              [types]="types.value()"
+              [adjustable]="true"
+              (adjust)="adjust($event)"
+            />
+          }
+        }
+      }
+      @case ('runs') {
+        <div class="bar">
+          <label
+            >Year<input
+              type="number"
+              #yr
+              required
+              min="1"
+              max="9999"
+              [value]="year()"
+              (change)="yr.reportValidity() && change({ year: yr.value })"
+          /></label>
+          <label
+            >Accrual month<input
+              type="number"
+              #m
+              required
+              min="1"
+              max="12"
+              [value]="month()"
+              (change)="m.reportValidity() && change({ month: m.value })"
+          /></label>
+        </div>
+        <div class="bar">
+          <button mat-stroked-button [disabled]="!yr.validity.valid" (click)="run('allocations')">
+            Allocate
+          </button>
+          <button
+            mat-stroked-button
+            [disabled]="!yr.validity.valid || !m.validity.valid"
+            (click)="run('accruals')"
+          >
+            Accrue
+          </button>
+          <button
+            mat-stroked-button
+            [disabled]="!yr.validity.valid || year() === 9999"
+            (click)="run('carry-forward')"
+          >
+            Carry forward
+          </button>
+        </div>
+        @if (pending()?.year === year() && can('leave.allocation.run')) {
+          <p role="alert">
+            {{ pending()?.count }} pending requests. Proceeding excludes pending days. Later
+            rejections will require manual correction.
+          </p>
+          <button mat-button (click)="run('carry-forward', true)">
+            Review allow-pending override
+          </button>
+        }
+      }
+    }
+  }
+</section>
