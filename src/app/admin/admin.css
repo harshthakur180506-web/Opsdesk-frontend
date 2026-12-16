@@ -1,0 +1,76 @@
+.admin-panel {
+  margin: 0 auto;
+  max-width: 80rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+}
+.admin-heading,
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.admin-heading {
+  justify-content: space-between;
+}
+.admin-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem;
+  align-items: center;
+}
+.admin-form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 36rem;
+  margin-block: 1rem;
+}
+.admin-form > button {
+  justify-self: start;
+}
+.admin-table-wrap {
+  overflow-x: auto;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.admin-table th,
+.admin-table td {
+  padding: 0.75rem;
+  text-align: start;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+.admin-profile {
+  display: grid;
+  grid-template-columns: minmax(6rem, 10rem) minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.admin-profile dt {
+  font-weight: 600;
+}
+.admin-profile dd {
+  margin: 0;
+}
+.manager-picker {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 0.5rem;
+  min-width: 0;
+  margin: 0 0 0.5rem;
+  padding: 0.75rem;
+}
+.manager-picker mat-form-field {
+  display: block;
+}
+.admin-options,
+.admin-tree {
+  padding-inline-start: 1rem;
+}
+.admin-tree {
+  border-inline-start: 1px solid var(--mat-sys-outline-variant);
+}
+.admin-tree li,
+.admin-options li {
+  list-style: none;
+}

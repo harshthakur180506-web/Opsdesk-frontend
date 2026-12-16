@@ -5,6 +5,7 @@
 
 .app-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -12,6 +13,12 @@
   padding-inline: clamp(1rem, 5vw, 4rem);
   border-bottom: 1px solid #dce5eb;
   background: #ffffffed;
+}
+
+.admin-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
 }
 
 .wordmark {

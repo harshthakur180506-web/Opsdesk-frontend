@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { requireSession } from './auth/auth-route';
+import { requirePermission, requireSession } from './auth/auth-route';
 
 export const routes: Routes = [
   {
@@ -40,6 +40,48 @@ export const routes: Routes = [
     title: 'Change password · OpsDesk',
     canActivate: [requireSession],
     loadComponent: () => import('./auth/account-password').then((page) => page.AccountPassword),
+  },
+  {
+    path: 'departments',
+    title: 'Departments · OpsDesk',
+    canActivate: [requirePermission('department.read')],
+    loadComponent: () => import('./admin/departments').then((page) => page.Departments),
+  },
+  {
+    path: 'employees',
+    title: 'Employees · OpsDesk',
+    canActivate: [requirePermission('employee.read')],
+    loadComponent: () => import('./admin/employees').then((page) => page.Employees),
+  },
+  {
+    path: 'employees/new',
+    title: 'Create employee · OpsDesk',
+    canActivate: [requirePermission('employee.create')],
+    loadComponent: () => import('./admin/employee-form').then((page) => page.EmployeeForm),
+  },
+  {
+    path: 'employees/:id/edit',
+    title: 'Edit employee · OpsDesk',
+    canActivate: [requirePermission('employee.read'), requirePermission('employee.update')],
+    loadComponent: () => import('./admin/employee-form').then((page) => page.EmployeeForm),
+  },
+  {
+    path: 'employees/:id/hierarchy',
+    title: 'Reporting hierarchy · OpsDesk',
+    canActivate: [requirePermission('employee.read')],
+    loadComponent: () => import('./admin/hierarchy').then((page) => page.Hierarchy),
+  },
+  {
+    path: 'employees/:id',
+    title: 'Employee details · OpsDesk',
+    canActivate: [requirePermission('employee.read')],
+    loadComponent: () => import('./admin/employee-detail').then((page) => page.EmployeeDetail),
+  },
+  {
+    path: 'my-team',
+    title: 'My team · OpsDesk',
+    canActivate: [requirePermission('employee.direct-reports.read')],
+    loadComponent: () => import('./admin/reporting-list').then((page) => page.MyTeam),
   },
   { path: '**', redirectTo: '' },
 ];

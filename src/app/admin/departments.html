@@ -1,0 +1,107 @@
+<section class="admin-panel" aria-labelledby="departments-title">
+  <div class="admin-heading">
+    <h1 id="departments-title">Departments</h1>
+    @if (canManage()) {
+      <button mat-flat-button type="button" (click)="edit(null)">Create department</button>
+    }
+  </div>
+  <form class="admin-filters" [formGroup]="filters" (ngSubmit)="applyFilters()">
+    <mat-form-field appearance="outline"
+      ><mat-label>Search departments</mat-label>
+      <input matInput formControlName="search" maxlength="100" />
+    </mat-form-field>
+    <mat-form-field appearance="outline"
+      ><mat-label>Status</mat-label>
+      <mat-select formControlName="active"
+        ><mat-option value="">All statuses</mat-option> <mat-option value="true">Active</mat-option
+        ><mat-option value="false">Inactive</mat-option></mat-select
+      >
+    </mat-form-field>
+    <mat-form-field appearance="outline"
+      ><mat-label>Sort by</mat-label>
+      <mat-select formControlName="sortBy"
+        ><mat-option value="name">Name</mat-option
+        ><mat-option value="createdAt">Date created</mat-option></mat-select
+      >
+    </mat-form-field>
+    <mat-form-field appearance="outline"
+      ><mat-label>Order</mat-label>
+      <mat-select formControlName="sortOrder"
+        ><mat-option value="ASC">Ascending</mat-option
+        ><mat-option value="DESC">Descending</mat-option></mat-select
+      >
+    </mat-form-field>
+    <button mat-stroked-button type="submit">Apply filters</button>
+  </form>
+  @if (notice()) {
+    <p class="success-message" role="status">{{ notice() }}</p>
+  }
+  @if (actionError()) {
+    <p class="error-message" role="alert">{{ actionError() }}</p>
+  }
+  @if (result.loading()) {
+    <p role="status">Loading departments…</p>
+  } @else if (result.error()) {
+    <p class="error-message" role="alert">{{ result.error() }}</p>
+    <button mat-button type="button" (click)="reload()">Retry</button>
+  } @else if (result.data(); as page) {
+    @if (page.data.length) {
+      <div class="admin-table-wrap" tabindex="0" role="region" aria-label="Department table">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Description</th>
+              <th scope="col">Status</th>
+              @if (canManage()) {
+                <th scope="col">Actions</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of page.data; track row.id) {
+              <tr>
+                <th scope="row">{{ row.name }}</th>
+                <td>{{ row.description || '—' }}</td>
+                <td>
+                  <span class="admin-status">{{ row.isActive ? 'Active' : 'Inactive' }}</span>
+                </td>
+                @if (canManage()) {
+                  <td class="admin-actions">
+                    <button
+                      mat-button
+                      type="button"
+                      (click)="edit(row)"
+                      [attr.aria-label]="'Edit ' + row.name"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      mat-button
+                      type="button"
+                      [disabled]="pending()"
+                      (click)="toggle(row)"
+                      [attr.aria-label]="(row.isActive ? 'Deactivate ' : 'Reactivate ') + row.name"
+                    >
+                      {{ row.isActive ? 'Deactivate' : 'Reactivate' }}
+                    </button>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p>No departments match these filters.</p>
+    }
+    <mat-paginator
+      aria-label="Department pages"
+      [length]="page.meta.total"
+      [pageIndex]="query().page - 1"
+      [pageSize]="query().limit"
+      [pageSizeOptions]="[10, 20, 50, 100]"
+      (page)="paginate($event)"
+    />
+  }
+</section>

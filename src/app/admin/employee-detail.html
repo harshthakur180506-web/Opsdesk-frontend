@@ -1,0 +1,100 @@
+<section class="admin-panel">
+  <a mat-button routerLink="/employees">Back to employees</a>
+  @if (state.loading()) {
+    <p role="status">Loading employee…</p>
+  }
+  @if (state.error()) {
+    <p role="alert">
+      {{ state.error() }} <button mat-button type="button" (click)="reload()">Retry</button>
+    </p>
+  }
+  @if (notice()) {
+    <p role="status">{{ notice() }}</p>
+  }
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  @if (state.data(); as employee) {
+    <header class="admin-heading">
+      <h1>{{ employee.firstName }} {{ employee.lastName }}</h1>
+      @if (permissions().includes('employee.update')) {
+        <a mat-button [routerLink]="['/employees', employee.id, 'edit']">Edit profile</a>
+      }
+    </header>
+    <dl class="admin-profile">
+      <dt>Employee code</dt>
+      <dd>{{ employee.employeeCode }}</dd>
+      <dt>Email</dt>
+      <dd>{{ employee.email }}</dd>
+      <dt>Department</dt>
+      <dd>{{ department.data()?.name || employee.departmentId || '—' }}</dd>
+      <dt>Job title</dt>
+      <dd>{{ employee.jobTitle || '—' }}</dd>
+      <dt>Employment type</dt>
+      <dd>{{ employee.employmentType }}</dd>
+      <dt>Employment status</dt>
+      <dd>{{ employee.employmentStatus }}</dd>
+      <dt>Joining date</dt>
+      <dd>{{ employee.joiningDate }}</dd>
+      <dt>Role</dt>
+      <dd>{{ employee.roleCode }}</dd>
+      <dt>Account status</dt>
+      <dd>{{ employee.accountStatus }}</dd>
+      <dt>Reporting manager</dt>
+      <dd>
+        @if (employee.reportingManagerId; as managerId) {
+          <a [routerLink]="['/employees', managerId]">
+            @if (manager.data(); as current) {
+              {{ current.firstName }} {{ current.lastName }}
+            } @else {
+              View reporting manager
+            }
+          </a>
+        } @else {
+          None
+        }
+      </dd>
+    </dl>
+    <div class="admin-actions">
+      @if (employee.accountStatus === 'INVITED' && permissions().includes('employee.create')) {
+        <button mat-button type="button" [disabled]="busy()" (click)="resend()">
+          Resend invitation
+        </button>
+      }
+      @if (permissions().includes('employee.update')) {
+        @if (employee.employmentStatus !== 'ACTIVE') {
+          <button mat-button type="button" [disabled]="busy()" (click)="changeStatus('ACTIVE')">
+            Reactivate
+          </button>
+        } @else {
+          <button mat-button type="button" [disabled]="busy()" (click)="changeStatus('INACTIVE')">
+            Deactivate
+          </button>
+        }
+        @if (employee.employmentStatus !== 'TERMINATED') {
+          <button mat-button type="button" [disabled]="busy()" (click)="changeStatus('TERMINATED')">
+            Terminate
+          </button>
+        }
+        @if (!editing()) {
+          <button mat-button type="button" (click)="editing.set(true)">
+            Change reporting manager
+          </button>
+        }
+      }
+      <a mat-button [routerLink]="['/employees', employee.id, 'hierarchy']">View hierarchy</a>
+    </div>
+    @if (editing()) {
+      <app-manager-editor
+        [employee]="employee"
+        [currentLabel]="
+          manager.data() ? manager.data()?.firstName + ' ' + manager.data()?.lastName : undefined
+        "
+        (saved)="managerSaved()"
+        (cancelled)="editing.set(false)"
+      />
+    }
+    <app-reporting-list kind="direct" [employeeId]="employee.id" />
+    <app-reporting-list kind="chain" [employeeId]="employee.id" />
+  }
+</section>

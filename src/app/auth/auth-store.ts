@@ -132,7 +132,7 @@ export class AuthStore {
     return this.refreshInFlight;
   }
 
-  private async authorized<T>(
+  async authorized<T>(
     request: (token: string) => Observable<T>,
     retry: (error: unknown) => boolean = () => true,
   ): Promise<T> {
