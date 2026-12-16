@@ -23,6 +23,7 @@ import { fieldError } from './form-feedback';
       <button
         mat-button
         matSuffix
+        [attr.aria-pressed]="visible()"
         type="button"
         (click)="visible.set(!visible())"
         [attr.aria-label]="(visible() ? 'Hide ' : 'Show ') + label().toLowerCase()"
