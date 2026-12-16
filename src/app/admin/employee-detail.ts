@@ -1,3 +1,4 @@
+import { PageHeader, StatusChip, ErrorState, Skeleton } from '../shared/ui/components';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -15,7 +16,16 @@ import { ReportingList } from './reporting-list';
 import { RequestState, requestError } from './list-state';
 
 @Component({
-  imports: [RouterLink, MatButtonModule, ReportingList, ManagerEditor],
+  imports: [
+    PageHeader,
+    StatusChip,
+    ErrorState,
+    Skeleton,
+    RouterLink,
+    MatButtonModule,
+    ReportingList,
+    ManagerEditor,
+  ],
   templateUrl: './employee-detail.html',
 })
 export class EmployeeDetail {

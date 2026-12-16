@@ -1,5 +1,5 @@
 <section class="leave">
-  <div class="bar">
+  <app-page-header breadcrumb="Time off">
     <h1>{{ team ? 'Leave approvals' : 'My leave' }}</h1>
     @if (!team) {
       <label
@@ -16,25 +16,20 @@
         Apply for leave
       </button>
     }
-  </div>
+  </app-page-header>
   <p role="status">{{ notice() }}</p>
   @if (types.isLoading()) {
-    <p role="status">Loading leave types…</p>
+    <app-skeleton kind="table">Loading leave types…</app-skeleton>
   } @else if (types.error()) {
-    <p role="alert">
-      {{ message(types.error()) }} <button mat-button (click)="types.reload()">Retry</button>
-    </p>
+    <app-error-state (retry)="types.reload()">{{ message(types.error()) }}</app-error-state>
   } @else if (!team && !active().length) {
-    <p>No active leave types.</p>
+    <app-empty-state>No active leave types.</app-empty-state>
   }
   @if (!team) {
     @if (balances.isLoading()) {
-      <p role="status">Loading balances…</p>
+      <app-skeleton kind="card">Loading balances…</app-skeleton>
     } @else if (balances.error()) {
-      <p role="alert">
-        {{ message(balances.error()) }}
-        <button mat-button (click)="balances.reload()">Retry</button>
-      </p>
+      <app-error-state (retry)="balances.reload()">{{ message(balances.error()) }}</app-error-state>
     } @else if (balances.hasValue() && types.hasValue()) {
       <app-balances [rows]="balances.value()" [types]="types.value()" />
     }
@@ -76,13 +71,11 @@
     </button>
   </form>
   @if (list.isLoading()) {
-    <p role="status">Loading requests…</p>
+    <app-skeleton kind="table">Loading requests…</app-skeleton>
   } @else if (list.error()) {
-    <p role="alert">
-      {{ message(list.error()) }} <button mat-button (click)="list.reload()">Retry</button>
-    </p>
+    <app-error-state (retry)="list.reload()">{{ message(list.error()) }}</app-error-state>
   } @else if (list.value(); as result) {
-    <div class="scroll" tabindex="0" role="region" aria-label="Leave requests">
+    <app-data-table tabindex="0" role="region" aria-label="Leave requests">
       <table>
         <thead>
           <tr>
@@ -101,20 +94,20 @@
           @for (r of result.data; track r.id) {
             <tr>
               @if (team) {
-                <td>
+                <td data-label="Employee">
                   {{ r.employee.firstName }} {{ r.employee.lastName }}<br />{{
                     r.employee.employeeCode
                   }}
                 </td>
               }
-              <td>{{ r.leaveType.name }}</td>
-              <td>{{ r.startDate }} – {{ r.endDate }}</td>
-              <td>{{ r.days }}</td>
-              <td>{{ r.createdAt | date }}</td>
-              <td>
-                <span class="chip" [attr.data-status]="r.status">{{ r.status }}</span>
+              <td data-label="Type">{{ r.leaveType.name }}</td>
+              <td data-label="Dates">{{ r.startDate }} – {{ r.endDate }}</td>
+              <td data-label="Days">{{ r.days }}</td>
+              <td data-label="Submitted">{{ r.createdAt | date }}</td>
+              <td data-label="Status">
+                <app-status-chip [status]="r.status" />
               </td>
-              <td>
+              <td data-label="Actions">
                 <button mat-button (click)="details(r)">Details</button>
                 @if (team && r.status === 'PENDING') {
                   <button mat-button (click)="act(r, 'approve')">Approve</button
@@ -124,12 +117,12 @@
             </tr>
           } @empty {
             <tr>
-              <td colspan="7">No matching requests.</td>
+              <td colspan="7"><app-empty-state>No matching requests.</app-empty-state></td>
             </tr>
           }
         </tbody>
-      </table>
-    </div>
+      </table></app-data-table
+    >
     <div class="bar">
       <button mat-button [disabled]="page() === 1" (click)="change({ page: page() - 1 })">
         Previous

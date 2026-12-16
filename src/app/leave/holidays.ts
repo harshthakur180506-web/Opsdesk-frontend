@@ -1,3 +1,4 @@
+import { PageHeader, EmptyState, ErrorState, Skeleton } from '../shared/ui/components';
 import { Component, resource, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { LeavePage, message } from './shared';
@@ -5,9 +6,9 @@ import { edit } from './dialogs';
 import { weekdays } from './calendar';
 import type { HolidayResponseDto } from './leave-api.generated';
 @Component({
-  imports: [MatButtonModule],
+  imports: [PageHeader, EmptyState, ErrorState, Skeleton, MatButtonModule],
   template: ` <section class="leave">
-    <h1>Holidays and working days</h1>
+    <app-page-header breadcrumb="Time off"><h1>Holidays and working days</h1></app-page-header>
     <p role="status">{{ notice() }}</p>
     @if (can('holiday.manage')) {
       <div class="bar">
@@ -26,11 +27,9 @@ import type { HolidayResponseDto } from './leave-api.generated';
       @if (!can('holiday.read')) {
         <p>Holiday read access is required to view existing holidays.</p>
       } @else if (list.isLoading()) {
-        <p role="status">Loading holidays…</p>
+        <app-skeleton kind="card">Loading holidays…</app-skeleton>
       } @else if (list.error()) {
-        <p role="alert">
-          {{ message(list.error()) }} <button mat-button (click)="list.reload()">Retry</button>
-        </p>
+        <app-error-state (retry)="list.reload()">{{ message(list.error()) }}</app-error-state>
       } @else {
         @for (h of list.value(); track h.id) {
           <div class="bar panel">
@@ -39,19 +38,18 @@ import type { HolidayResponseDto } from './leave-api.generated';
             ><button mat-button (click)="remove(h)">Delete</button>
           </div>
         } @empty {
-          <p>No holidays in {{ year() }}.</p>
+          <app-empty-state>No holidays in {{ year() }}.</app-empty-state>
         }
       }
     }
     @if (can('organization.settings.manage')) {
       <h2>Working days</h2>
       @if (settings.isLoading()) {
-        <p role="status">Loading working days…</p>
+        <app-skeleton kind="card">Loading working days…</app-skeleton>
       } @else if (settings.error()) {
-        <p role="alert">
-          {{ message(settings.error()) }}
-          <button mat-button (click)="settings.reload()">Retry</button>
-        </p>
+        <app-error-state (retry)="settings.reload()">{{
+          message(settings.error())
+        }}</app-error-state>
       } @else if (settings.value(); as s) {
         <form #form (submit)="$event.preventDefault(); save(form)">
           <fieldset class="bar" aria-describedby="day-error">

@@ -1,3 +1,6 @@
+import { RouterLink } from '@angular/router';
+import { Section, StatCard } from '../../shared/ui/components';
+import { approvals, granted } from '../../leave/access';
 import { Component, computed, inject, isDevMode, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthStore } from '../../auth/auth-store';
@@ -16,12 +19,26 @@ function organisationLabel(value: unknown): string {
 }
 
 @Component({
-  imports: [MatButtonModule],
+  imports: [Section, StatCard, RouterLink, MatButtonModule],
   selector: 'app-dashboard',
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',
 })
 export class Dashboard {
+  protected readonly canApprove = computed(() =>
+    granted(this.auth.user()?.permissions ?? [], approvals),
+  );
+  protected readonly week = Array.from({ length: 7 }, (_, index) => {
+    const today = new Date();
+    const day = new Date(today);
+    day.setDate(today.getDate() - ((today.getDay() + 6) % 7) + index);
+    return {
+      label: day.toLocaleDateString('en', { weekday: 'short' }),
+      date: day.getDate(),
+      today: day.toDateString() === today.toDateString(),
+    };
+  });
+
   protected readonly auth = inject(AuthStore);
   protected readonly development = isDevMode();
   protected readonly organisationLabel = organisationLabel;

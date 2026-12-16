@@ -1,3 +1,11 @@
+import {
+  PageHeader,
+  StatusChip,
+  EmptyState,
+  ErrorState,
+  Skeleton,
+  DataTable,
+} from '../shared/ui/components';
 import { Component, resource, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
@@ -106,7 +114,18 @@ export class Detail {
   });
 }
 @Component({
-  imports: [MatButtonModule, Balances, DatePipe, EmployeeFilter],
+  imports: [
+    PageHeader,
+    StatusChip,
+    EmptyState,
+    ErrorState,
+    Skeleton,
+    DataTable,
+    MatButtonModule,
+    Balances,
+    DatePipe,
+    EmployeeFilter,
+  ],
   templateUrl: './requests.html',
 })
 export class Requests extends LeavePage {

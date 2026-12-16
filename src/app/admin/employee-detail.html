@@ -1,12 +1,10 @@
 <section class="admin-panel">
   <a mat-button routerLink="/employees">Back to employees</a>
   @if (state.loading()) {
-    <p role="status">Loading employee…</p>
+    <app-skeleton kind="card">Loading employee…</app-skeleton>
   }
   @if (state.error()) {
-    <p role="alert">
-      {{ state.error() }} <button mat-button type="button" (click)="reload()">Retry</button>
-    </p>
+    <app-error-state (retry)="reload()">{{ state.error() }}</app-error-state>
   }
   @if (notice()) {
     <p role="status">{{ notice() }}</p>
@@ -15,12 +13,12 @@
     <p role="alert">{{ error() }}</p>
   }
   @if (state.data(); as employee) {
-    <header class="admin-heading">
+    <app-page-header breadcrumb="People">
       <h1>{{ employee.firstName }} {{ employee.lastName }}</h1>
       @if (permissions().includes('employee.update')) {
         <a mat-button [routerLink]="['/employees', employee.id, 'edit']">Edit profile</a>
       }
-    </header>
+    </app-page-header>
     <dl class="admin-profile">
       <dt>Employee code</dt>
       <dd>{{ employee.employeeCode }}</dd>
@@ -33,7 +31,7 @@
       <dt>Employment type</dt>
       <dd>{{ employee.employmentType }}</dd>
       <dt>Employment status</dt>
-      <dd>{{ employee.employmentStatus }}</dd>
+      <dd><app-status-chip [status]="employee.employmentStatus" /></dd>
       <dt>Joining date</dt>
       <dd>{{ employee.joiningDate }}</dd>
       <dt>Role</dt>

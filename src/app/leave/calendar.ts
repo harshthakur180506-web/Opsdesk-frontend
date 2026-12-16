@@ -1,3 +1,4 @@
+import { PageHeader, EmptyState, ErrorState, Skeleton } from '../shared/ui/components';
 import { Component, computed, resource } from '@angular/core';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
@@ -13,9 +14,9 @@ export const weekdays = [
   'Sunday',
 ];
 @Component({
-  imports: [MatButtonModule, MatTooltipModule],
+  imports: [PageHeader, EmptyState, ErrorState, Skeleton, MatButtonModule, MatTooltipModule],
   template: ` <section class="leave">
-    <h1>Leave calendar</h1>
+    <app-page-header breadcrumb="Time off"><h1>Leave calendar</h1></app-page-header>
     <div class="bar">
       <button mat-button [disabled]="year() === 1 && month() === 1" (click)="move(-1)">
         Previous month
@@ -33,20 +34,17 @@ export const weekdays = [
       }
     </div>
     @if (holidays.error()) {
-      <p role="alert">
-        Holidays unavailable. {{ message(holidays.error()) }}
-        <button mat-button (click)="holidays.reload()">Retry</button>
-      </p>
+      <app-error-state (retry)="holidays.reload()"
+        >Holidays unavailable. {{ message(holidays.error()) }}</app-error-state
+      >
     }
     @if (entries.isLoading() || holidays.isLoading()) {
-      <p role="status">Loading calendar…</p>
+      <app-skeleton kind="table">Loading calendar…</app-skeleton>
     } @else if (entries.error()) {
-      <p role="alert">
-        {{ message(entries.error()) }} <button mat-button (click)="entries.reload()">Retry</button>
-      </p>
+      <app-error-state (retry)="entries.reload()">{{ message(entries.error()) }}</app-error-state>
     } @else {
       @if (!entries.value()?.length) {
-        <p>No leave this month.</p>
+        <app-empty-state>No leave this month.</app-empty-state>
       }
       <div class="scroll" tabindex="0" role="region" aria-label="Month">
         <div class="month">

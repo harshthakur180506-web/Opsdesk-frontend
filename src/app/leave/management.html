@@ -1,5 +1,5 @@
 <section class="leave">
-  <h1>Leave administration</h1>
+  <app-page-header breadcrumb="Time off"><h1>Leave administration</h1></app-page-header>
   <nav class="bar" aria-label="Leave administration">
     @for (t of tabs(); track t.key) {
       <button
@@ -13,11 +13,9 @@
   </nav>
   <p role="status">{{ notice() }}</p>
   @if (types.isLoading()) {
-    <p role="status">Loading types…</p>
+    <app-skeleton kind="card">Loading types…</app-skeleton>
   } @else if (types.error()) {
-    <p role="alert">
-      {{ message(types.error()) }} <button mat-button (click)="types.reload()">Retry</button>
-    </p>
+    <app-error-state (retry)="types.reload()">{{ message(types.error()) }}</app-error-state>
   } @else {
     @switch (tab()) {
       @case ('types') {
@@ -32,7 +30,7 @@
             </button>
           </div>
         } @empty {
-          <p>No leave types.</p>
+          <app-empty-state>No leave types.</app-empty-state>
         }
       }
       @case ('policy') {
@@ -47,12 +45,9 @@
           </select></label
         >
         @if (policy.isLoading()) {
-          <p role="status">Loading policy…</p>
+          <app-skeleton kind="card">Loading policy…</app-skeleton>
         } @else if (policy.error()) {
-          <p role="alert">
-            {{ message(policy.error()) }}
-            <button mat-button (click)="policy.reload()">Retry</button>
-          </p>
+          <app-error-state (retry)="policy.reload()">{{ message(policy.error()) }}</app-error-state>
         } @else if (get('type')) {
           @if (policy.value(); as p) {
             <p class="panel">
@@ -63,7 +58,7 @@
               notice · {{ p.requiresApproval ? 'Approval required' : 'Automatic approval' }}
             </p>
           } @else {
-            <p>No policy yet.</p>
+            <app-empty-state>No policy yet.</app-empty-state>
           }
           <button mat-flat-button (click)="editPolicy()">
             {{ policy.value() ? 'Edit' : 'Create' }} policy
@@ -88,12 +83,11 @@
           </div>
           <app-employee-filter />
           @if (balances.isLoading()) {
-            <p role="status">Loading balances…</p>
+            <app-skeleton kind="card">Loading balances…</app-skeleton>
           } @else if (balances.error()) {
-            <p role="alert">
-              {{ message(balances.error()) }}
-              <button mat-button (click)="balances.reload()">Retry</button>
-            </p>
+            <app-error-state (retry)="balances.reload()">{{
+              message(balances.error())
+            }}</app-error-state>
           } @else if (balances.hasValue() && types.hasValue()) {
             <h2>Balances for {{ year() }}</h2>
             <app-balances

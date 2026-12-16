@@ -1,51 +1,207 @@
-﻿<header class="app-header">
-  <a class="wordmark" routerLink="/" aria-label="OpsDesk home">
-    <span class="brand-mark" aria-hidden="true">O</span>
-    <span>OpsDesk</span>
-  </a>
-
-  @if (auth.user(); as user) {
-    <nav class="admin-navigation" aria-label="Workspace">
-      <button mat-button [matMenuTriggerFor]="leaveMenu">Leave</button>
-      <mat-menu #leaveMenu="matMenu">
-        <a mat-menu-item routerLink="/leave">My leave</a>
-        <a mat-menu-item routerLink="/leave/calendar">Calendar</a>
-        @if (leaveAccess.granted(user.permissions, leaveAccess.approvals)) {
-          <a mat-menu-item routerLink="/leave/approvals">Approvals</a>
-        }
-        @if (leaveAccess.granted(user.permissions, leaveAccess.management)) {
-          <a mat-menu-item routerLink="/admin/leave">Leave administration</a>
-        }
-        @if (leaveAccess.granted(user.permissions, leaveAccess.holidays)) {
-          <a mat-menu-item routerLink="/admin/holidays">Holidays and working days</a>
-        }
-      </mat-menu>
+@if (auth.user(); as user) {
+  <ng-template #links
+    ><nav aria-label="Workspace">
+      <small>Workspace</small
+      ><a
+        routerLink="/"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="matchPath"
+        title="Dashboard"
+        aria-label="Dashboard"
+        (click)="drawer.close()"
+        ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
+        ><span>Dashboard</span></a
+      ><small>Time off</small
+      ><a
+        routerLink="/leave"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="matchPath"
+        title="My leave"
+        aria-label="My leave"
+        (click)="drawer.close()"
+        ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l4 2" /></svg
+        ><span>My leave</span></a
+      >
+      <a
+        routerLink="/leave/calendar"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="matchPath"
+        title="Calendar"
+        aria-label="Calendar"
+        (click)="drawer.close()"
+        ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4" /></svg
+        ><span>Calendar</span></a
+      >
+      @if (leaveAccess.granted(user.permissions, leaveAccess.approvals)) {
+        <a
+          routerLink="/leave/approvals"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="matchPath"
+          title="Approvals"
+          aria-label="Approvals"
+          (click)="drawer.close()"
+          ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M4 5h16v16H4zM8 13l3 3 5-6M9 3h6" /></svg
+          ><span>Approvals</span></a
+        >
+      }
+      @if (leaveAccess.granted(user.permissions, leaveAccess.management)) {
+        <a
+          routerLink="/admin/leave"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="matchPath"
+          title="Leave administration"
+          aria-label="Leave administration"
+          (click)="drawer.close()"
+          ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M3 7h18M3 17h18M8 4v6m8 4v6" /></svg
+          ><span>Leave administration</span></a
+        >
+      }
+      @if (leaveAccess.granted(user.permissions, leaveAccess.holidays)) {
+        <a
+          routerLink="/admin/holidays"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="matchPath"
+          title="Holidays and working days"
+          aria-label="Holidays and working days"
+          (click)="drawer.close()"
+          ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path
+              d="M12 7a5 5 0 1 0 .01 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+            /></svg
+          ><span>Holidays and working days</span></a
+        >
+      }
+      @if (
+        user.permissions.includes('department.read') ||
+        user.permissions.includes('employee.read') ||
+        user.permissions.includes('employee.direct-reports.read')
+      ) {
+        <small>People</small>
+      }
       @if (user.permissions.includes('department.read')) {
-        <a mat-button routerLink="/departments">Departments</a>
+        <a
+          routerLink="/departments"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="matchPath"
+          title="Departments"
+          aria-label="Departments"
+          (click)="drawer.close()"
+          ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M4 21V3h11v18M15 10h5v11H2M8 8h3m-3 4h3m-3 4h3" /></svg
+          ><span>Departments</span></a
+        >
       }
       @if (user.permissions.includes('employee.read')) {
-        <a mat-button routerLink="/employees">Employees</a>
+        <a
+          routerLink="/employees"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="matchPath"
+          title="Employees"
+          aria-label="Employees"
+          (click)="drawer.close()"
+          ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M8 4a4 4 0 1 0 .1 0M2 21v-2a6 5 0 0 1 12 0v2M16 5q7 4 0 7m1 3q5 1 5 6" /></svg
+          ><span>Employees</span></a
+        >
       }
       @if (user.permissions.includes('employee.direct-reports.read')) {
-        <a mat-button routerLink="/my-team">My team</a>
+        <a
+          routerLink="/my-team"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="matchPath"
+          title="My team"
+          aria-label="My team"
+          (click)="drawer.close()"
+          ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M9 3h6v6H9zM2 16h7v5H2zM15 16h7v5h-7zM12 9v4M5 16v-3h14v3" /></svg
+          ><span>My team</span></a
+        >
       }
-    </nav>
+    </nav></ng-template
+  >
+  <aside>
+    <a routerLink="/" aria-label="OpsDesk home"><app-logo /></a
+    ><ng-container [ngTemplateOutlet]="links" />
+  </aside>
+  <dialog #drawer aria-label="Workspace navigation">
+    <button mat-button (click)="drawer.close()">Close menu</button
+    ><ng-container [ngTemplateOutlet]="links" />
+  </dialog>
+  <header class="top">
+    <button class="open" mat-button (click)="drawer.showModal()" aria-label="Open navigation">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
+    </button>
+    <strong>{{ organisation(user.organizationId) }}</strong>
+    <!-- Notification bell reserved for the notifications screen. -->
     <button
       mat-button
       [matMenuTriggerFor]="accountMenu"
       [disabled]="signingOut()"
       [attr.aria-label]="'Account menu for ' + user.fullName"
     >
-      {{ signingOut() ? 'Signing out…' : user.fullName }}
+      <app-avatar [name]="user.fullName" /><span class="username">{{
+        signingOut() ? 'Signing out…' : user.fullName
+      }}</span>
     </button>
     <mat-menu #accountMenu="matMenu">
+      <a mat-menu-item routerLink="/" fragment="profile">Profile</a>
+      <button mat-menu-item (click)="theme.toggle()">
+        Switch theme ({{ theme.choice() || 'system' }})
+      </button>
       <a mat-menu-item routerLink="/account/password">Change password</a>
       <button mat-menu-item type="button" (click)="logout(false)">Log out</button>
       <button mat-menu-item type="button" (click)="logout(true)">Log out of all devices</button>
     </mat-menu>
-  }
-</header>
-
+  </header>
+} @else {
+  <header class="brand">
+    <a routerLink="/" aria-label="OpsDesk home"><app-logo /></a>
+    <div>
+      <h2>People and time off,<br />in one place.</h2>
+      <svg aria-hidden="true" viewBox="0 0 400 270" fill="none">
+        <circle cx="200" cy="135" r="130" stroke="white" opacity=".22" />
+        <circle cx="200" cy="135" r="98" stroke="white" opacity=".35" />
+        <g transform="rotate(-9 200 135)">
+          <rect x="90" y="57" width="220" height="156" rx="18" fill="#edefff" />
+          <path
+            stroke="#b8baf8"
+            stroke-width="14"
+            stroke-dasharray="18 16"
+            d="M123 123h160M123 151h160M123 179h160"
+          />
+          <path
+            stroke="#5246d7"
+            stroke-width="10"
+            stroke-linecap="round"
+            d="M122 89h62M133 147h54"
+          />
+        </g>
+        <circle cx="294" cy="174" r="39" fill="#5eead4" />
+        <path d="m277 173 12 12 22-24" stroke="#134e4a" stroke-width="7" stroke-linecap="round" />
+        <path
+          fill="white"
+          d="m328 40 5 14 14 5-14 5-5 14-5-14-14-5 14-5zM55 166l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"
+        />
+      </svg>
+    </div>
+  </header>
+}
 <main aria-label="OpsDesk">
   @if (auth.restoring()) {
     <p class="session-notice" role="status">Checking your session…</p>
